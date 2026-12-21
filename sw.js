@@ -1,5 +1,5 @@
 // Đảo Ngữ Pháp v13 — chơi không cần mạng sau lần mở đầu.
-const CACHE = 'dnp-43594bf6a9';
+const CACHE = 'dnp-6c07aebe02';
 const CORE = ["./", "index.html", "assets.9a8ff080.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))));

@@ -2910,12 +2910,17 @@ body.no-motion .path3-glow { animation: none; box-shadow: 0 0 0 3px rgba(255, 22
 /* V13 — thẻ lý thuyết dài hơn: tiêu đề phần, dòng từ vựng, nút Học bài luôn hiện ở đáy khi cuộn */
 .school-theory p.school-h { font-weight: 800; color: #8a4b14; }
 .school-theory p.school-word b { color: #3b210e; }
-.school-detail > .btn.primary { position: sticky; bottom: 0; z-index: 2; }
 /* V13 — lưu online */
 .cloud-code::after { content: attr(data-v); }
 .cloud-code { font-size: 1.5em; font-weight: 800; letter-spacing: .12em; text-align: center; margin: 6px 0; font-variant-numeric: tabular-nums; }
 .cloud-code-in { width: 100%; text-align: center; letter-spacing: .12em; text-transform: uppercase; font-size: 1.2em; }
 .create-cloud { margin-top: 8px; }
+
+/* V13 — thẻ lý thuyết: chữ cuộn trong khung riêng, không tràn ra ngoài trang giấy */
+.school-notebook.school-detail { display:flex; flex-direction:column; overflow:hidden; }
+.school-detail > .school-scroll { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; margin-bottom:6px; }
+.school-scroll > * { margin-bottom:12px; }
+.school-detail > .btn.primary { flex:0 0 auto; margin:0; }
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -17474,8 +17479,9 @@ G.Room = {
       }
       lines.append(p);
     }
+    // V13: phần chữ cuộn trong một khung riêng nằm gọn trong trang giấy; nút Học bài đứng yên ở đáy trang
     const pad=texture(G.el('section',{class:'school-notebook school-detail'},
-      G.el('h2',{text:t.vi}),G.subEn(t)&&G.el('em',{text:G.subEn(t)}),lines,
+      G.el('div',{class:'school-scroll'},G.el('h2',{text:t.vi}),G.subEn(t)&&G.el('em',{text:G.subEn(t)}),lines),
       G.UI.button('Học bài (10 câu)',G.go('#/lesson/'+id),'primary')),'ui_notebook');   // V10: chỉ còn Học bài
     for(const btn of pad.querySelectorAll('.btn')){
       texture(btn,btn.classList.contains('primary')?'ui_btn-green':'ui_btn-orange');
