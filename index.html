@@ -3045,6 +3045,9 @@ html, body { touch-action: manipulation; }   /* tác dụng xuống mọi phần
 /* V16 E1 (iPhone): chữ trong ô nhập tối thiểu 16 px để Safari không tự phóng to trang khi chạm vào ô. */
 #stage input:not([type=checkbox]):not([type=radio]):not([type=range]), #stage textarea, #stage select,
 #layer input:not([type=checkbox]):not([type=radio]):not([type=range]), #layer textarea, #layer select { font-size: max(16px, 1em) !important; }
+/* V16 B5: danh sách trong khung có chiều cao cố định thì hàng bị ép về chiều cao tối thiểu, chữ tràn xuống hàng dưới.
+   Cho mỗi hàng luôn cao bằng nội dung (danh sách tự cuộn khi dài). */
+.lib8-list { grid-auto-rows: max-content; }
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
