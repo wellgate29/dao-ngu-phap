@@ -8417,7 +8417,7 @@ G.Lib.title = function (title, { onBack, cur = ['xu', 'ngoc'], icon, extra } = {
   const right = G.el('div', { class: 'ltitle-right' }, extra || null, (cur || []).map((k) => G.Lib.cur.chip(k, null, { size: 's' })));
   head.append(name, right);
   // V15 (anh duyệt 23/12): tên dài (vd "Kiểm tra: Khả năng…") không bị cắt: thu nhỏ trên một dòng trước,
-  // vẫn không vừa thì cho xuống hai dòng, chữ nhỏ hơn một chút.
+  // vẫn không vừa thì cho xuống hai dòng, chữ nhỏ hơn một chút; tên rất dài thì ba dòng.
   const text = head.querySelector('.ltitle-text');
   const fit2 = () => {
     if (!text.isConnected) return;
@@ -8426,6 +8426,7 @@ G.Lib.title = function (title, { onBack, cur = ['xu', 'ngoc'], icon, extra } = {
     if (!text.classList.contains('tx-clip')) return;
     text.style.flex = '1 1 auto'; text.style.minWidth = '0'; text.style.lineHeight = '1.1';
     G.Text.fit(text, { lines: 2, min: 11 });
+    if (text.classList.contains('tx-clip')) G.Text.fit(text, { lines: 3, min: 9.5 });   // tên rất dài: ba dòng chữ nhỏ
   };
   let tries = 0;
   const wait = () => { if (text.isConnected) G.Text.ready().then(() => requestAnimationFrame(fit2)); else if (tries++ < 60) requestAnimationFrame(wait); };
