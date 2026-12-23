@@ -1,6 +1,6 @@
-// Đảo Ngữ Pháp v15 — chơi không cần mạng sau lần mở đầu.
-const CACHE = 'dnp-ec2c7b481b';
-const CORE = ["./", "index.html", "assets.211461e0.js", "sounds.1c2e907a.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+// Đảo Ngữ Pháp v16 — chơi không cần mạng sau lần mở đầu.
+const CACHE = 'dnp-bd2db2a487';
+const CORE = ["./", "index.html", "assets.86eccedf.js", "sounds.1c2e907a.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))));
   if (!self.registration.active) self.skipWaiting();   // lần cài đầu: dùng ngay
