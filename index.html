@@ -3109,6 +3109,8 @@ html, body { touch-action: manipulation; }   /* tác dụng xuống mọi phần
 .v17-ord-vi { opacity: .85; }
 .v17-ord .is-short { filter: saturate(.6); }
 .v17-ord-table { width: 100%; border-collapse: collapse; font-size: max(13px, calc(14 * var(--u))); }
+.v17-ord-table th { white-space: nowrap; }
+.v17-ord-table th *, .v17-ord-table td:not(:first-child) * { white-space: nowrap; }
 .v17-ord-table th, .v17-ord-table td { padding: 4px 6px; border-bottom: 1px solid #c9a87a; text-align: right; }
 .v17-ord-table th:first-child, .v17-ord-table td:first-child { text-align: left; }
 .v17-ord-table tr.is-take td { font-weight: 800; background: #fff1c9; }
@@ -3127,7 +3129,7 @@ html, body { touch-action: manipulation; }   /* tác dụng xuống mọi phần
 .v17-ck-bg { position: absolute; left: 0; top: 0; width: 100%; height: auto; pointer-events: none; }
 .v17-ck-stage > img:not(.v17-ck-bg), .v17-ck-stage > span { position: absolute; transform: translate(-50%, -100%); pointer-events: none; }
 .v17-ck-stage { aspect-ratio: 756 / 699; }
-.v17-ck-fire { opacity: .25; transition: opacity .3s; }
+.v17-ck-fire { opacity: 0; transition: opacity .3s; }
 .v17-ck-fire.is-on { opacity: 1; }
 .v17-ck-lid.is-off { opacity: 0; transform: translate(-50%, -160%) !important; transition: opacity .25s, transform .3s; }
 .v17-ck-lid.is-on { opacity: 1; transition: opacity .2s, transform .25s; }
@@ -3147,11 +3149,11 @@ html, body { touch-action: manipulation; }   /* tác dụng xuống mọi phần
 @keyframes v17-namein { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 .v17-ck-q { color: #ffd76a; }
 .v17-ck-stage > .v17-ck-spark { position: absolute; width: 8%; transform: translate(-50%, -50%); animation: v17-twinkle 1.2s ease-out both; z-index: 8; }
-.v17-ck-bar { position: absolute; left: 6%; right: 6%; bottom: 4%; z-index: 9; display: grid; gap: 8px; justify-items: center; padding: 10px; border-radius: 14px; background: rgba(40, 24, 10, .8); }
+.v17-ck-bar { position: relative; width: var(--ck-w); box-sizing: border-box; margin: calc(8 * var(--u)) auto 0; z-index: 9; display: grid; gap: 8px; justify-items: center; padding: 10px; border-radius: 14px; background: rgba(40, 24, 10, .8); }
 .v17-ck-bar p { margin: 0; }
 .v17-ck-track { position: relative; display: grid; grid-template-columns: 25fr 15fr 20fr 15fr 25fr; width: 100%; height: 22px; border-radius: 11px; overflow: hidden; border: 2px solid #f3e2bf; }
 .v17-ck-track .z-g { background: #9a9389; } .v17-ck-track .z-y { background: #f2c94c; } .v17-ck-track .z-o { background: #f08a24; }
-.v17-ck-needle { position: absolute; top: -4px; bottom: -4px; width: 6px; margin-left: -3px; background: #fff; border-radius: 3px; box-shadow: 0 0 0 2px #4a2a12; }
+.v17-ck-needle { position: absolute; z-index: 2; display: block; top: -4px; bottom: -4px; width: 6px; margin-left: -3px; background: #fff; border-radius: 3px; box-shadow: 0 0 0 2px #4a2a12; }
 .v17-ck-panel { width: var(--ck-w); margin: calc(8 * var(--u)) auto 0; display: grid; gap: calc(8 * var(--u)); }
 .v17-ck-panel.is-busy { pointer-events: none; opacity: .6; }
 .v17-ck-potrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
@@ -3162,15 +3164,16 @@ html, body { touch-action: manipulation; }   /* tác dụng xuống mọi phần
 .v17-ck-tab, .v17-bq-tab { flex: 1; min-height: 40px; border-radius: 10px; border: 2px solid #c9a87a; background: #f6e7c8; }
 .v17-ck-tab[aria-pressed="true"], .v17-bq-tab[aria-pressed="true"] { background: #ffd98a; border-color: #8a5a22; }
 .v17-ck-list { display: grid; gap: 6px; }
-.v17-ck-row { display: grid; grid-template-columns: 56px 1fr auto; gap: 8px; align-items: center; text-align: left; padding: 6px 8px; border-radius: 12px; border: 2px solid #c9a87a; background: #fff6dd; }
+.v17-ck-row { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; align-items: center; text-align: left; padding: 6px 8px; border-radius: 12px; border: 2px solid #c9a87a; background: #fff6dd; }
 .v17-ck-row.is-off { opacity: .6; }
 .v17-ck-ico { width: 56px; height: 56px; object-fit: contain; }
 .v17-ck-t { display: grid; gap: 2px; }
 .v17-ck-need { display: flex; gap: 6px; flex-wrap: wrap; }
-.v17-ck-n { display: inline-flex; align-items: center; gap: 2px; font-weight: 700; }
+.v17-ck-n { display: inline-flex; align-items: center; gap: 2px; font-weight: 700; color: #442e18; }
 .v17-ck-n .v17-ck-nimg { width: 22px; height: 22px; }
 .v17-ck-n.is-short { color: #a3261b; }
-.v17-ck-acts { display: flex; gap: 6px; }
+.v17-ck-acts { display: flex; gap: 6px; flex-wrap: wrap; grid-column: 2; }
+.v17-ck-t { min-width: 0; }
 .v17-ck-raw { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px; border-radius: 12px; border: 2px solid #c9a87a; background: #fff6dd; }
 .v17-ck-list:has(.v17-ck-raw) { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
 
@@ -3205,7 +3208,7 @@ html, body { touch-action: manipulation; }   /* tác dụng xuống mọi phần
 .v17-bq-tile.is-on { border-color: #8a5a22; box-shadow: 0 0 0 3px #ffd98a; }
 .v17-bq-tile.is-off { opacity: .5; }
 .v17-bq-tileimg { width: 56px; height: 56px; object-fit: contain; pointer-events: none; }
-.v17-bq-count { position: absolute; right: 4px; top: 2px; font-weight: 800; }
+.v17-bq-count { position: absolute; right: 4px; top: 2px; font-weight: 800; color: #442e18; font-size: 12px; }
 .v17-bq-mode { display: flex; gap: 6px; justify-content: center; }
 .v17-bq-result { display: grid; gap: 6px; justify-items: center; }
 
@@ -3226,6 +3229,9 @@ html, body { touch-action: manipulation; }   /* tác dụng xuống mọi phần
 .v17-bq-tiles > p { grid-column: 1 / -1; margin: 4px 0; }
 .v17-bq-tl { display: block; max-width: 100%; font-size: 12px; font-weight: 700; line-height: 1.15; white-space: normal; overflow-wrap: break-word; hyphens: auto; color: #442e18; }
 .v17-bq-tile { min-width: 0; }
+/* Cảnh bếp và khung cắm hoa đứng yên ở đầu màn khi cuộn danh sách bên dưới, để thấy món vừa bấm bay vào */
+.v17-ck-stage, .v17-bq-canvas { position: sticky; top: 0; z-index: 5; }
+@media (max-height: 700px) { .v17-ck-stage, .v17-bq-canvas { position: relative; } }
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -20014,7 +20020,7 @@ G.Room = {
   const st = () => { const d = G.Store.data; if (!d.inv.dishes) d.inv.dishes = {}; if (!d.kitchen) d.kitchen = { good: {}, auto: {} }; return d; };
   const cropName = (id) => G.Eco.seeds.find((s) => s.id === id)?.name || id;
   const sellOf = (id) => id === 'greens' ? Math.round(2 * 3 * G.Market.price('cai')) : (dish(id)?.sell || 0);
-  const POS = { fire: [41.6, 67.6, 11], pot: [56, 53, 27], lid: [55.6, 45.8, 23], mouth: [56, 42.5] };   // % màn bếp: tâm x, đáy y, rộng
+  const POS = { fire: [42.6, 67.4, 9.5], pot: [56, 53, 27], lid: [55.6, 45.8, 23], mouth: [56, 42.5] };   // % màn bếp: tâm x, đáy y, rộng
   function img(id, cls) { const a = G.Asset.get(id); return a ? G.el('img', { src: a.src, alt: '', class: cls, draggable: 'false' }) : G.el('span', { class: cls }); }
   const Y0 = 28, YH = 52;   // khung bếp chỉ hiện đoạn ảnh từ 28% đến 80% chiều cao (cửa sổ tới mặt bàn)
   const sy = (y) => (y - Y0) / YH * 100;
@@ -20082,10 +20088,10 @@ G.Room = {
   }
   function bar() {   // thanh nấu: kim chạy qua lại, bấm Dừng
     return new Promise((res) => {
-      const needle = G.el('i', { class: 'v17-ck-needle' }), track = G.el('div', { class: 'v17-ck-track' }, G.el('b', { class: 'z-g' }), G.el('b', { class: 'z-y' }), G.el('b', { class: 'z-o' }), G.el('b', { class: 'z-y' }), G.el('b', { class: 'z-g' }), needle);
+      const needle = G.el('span', { class: 'v17-ck-needle' }), track = G.el('div', { class: 'v17-ck-track' }, G.el('b', { class: 'z-g' }), G.el('b', { class: 'z-y' }), G.el('b', { class: 'z-o' }), G.el('b', { class: 'z-y' }), G.el('b', { class: 'z-g' }), needle);
       const stop = G.Lib.btn({ kind: 'act', text: 'Dừng', h: 48, cls: 'v17-ck-stop', onTap: () => done() });
       const box = G.el('div', { class: 'v17-ck-bar' }, G.Lib.txt('Bấm Dừng khi kim ở vùng cam', 4, { on: 'dark', tag: 'p' }), track, stop);
-      scr.querySelector('.v17-ck-stage').append(box);
+      scr.querySelector('.v17-ck-stage').after(box);   // thanh nấu nằm ngay dưới cảnh bếp, không che lửa và nồi
       let t0 = performance.now(), pos = 0, raf = 0, over = false;
       const step = (t) => { const p = ((t - t0) / 1500) % 2; pos = p < 1 ? p : 2 - p; needle.style.left = (pos * 100) + '%'; raf = requestAnimationFrame(step); };
       raf = requestAnimationFrame(step);
@@ -20267,9 +20273,9 @@ G.Room = {
     if (!f.length) return { pts: 0, notes: ['Chưa có bông hoa nào.'] };
     let pts = 0; const notes = [];
     const n = f.length, kinds = new Set(f.map((x) => x.id)).size;
-    pts += n >= 3 && n <= 9 ? 25 : n > 9 ? 20 : 10; if (n < 3) notes.push('Thêm vài bông nữa cho đầy.');
+    pts += n >= 5 && n <= 9 ? 25 : n > 9 ? 20 : n >= 3 ? 15 : 5; if (n < 5) notes.push('Thêm vài bông nữa cho đầy.');
     pts += kinds >= 2 && kinds <= 4 ? 15 : kinds > 4 ? 10 : 5; if (kinds === 1 && n > 1) notes.push('Phối thêm loại hoa khác.');
-    pts += lv.length >= 2 ? 15 : lv.length ? 10 : 0; if (!lv.length) notes.push('Thêm lá hoặc cành phụ.');
+    pts += lv.length >= 2 ? 15 : lv.length ? 8 : 0; if (lv.length < 2) notes.push('Thêm lá hoặc cành phụ.');
     const sz = (x) => L.base[x.id] * x.s, tot = f.reduce((a, x) => a + sz(x), 0), mx = f.reduce((a, x) => a + x.x * sz(x), 0) / tot;
     const bal = 1 - Math.min(1, Math.abs(mx - .5) / .15); pts += Math.round(15 * bal); if (bal < .5) notes.push('Bó hoa đang lệch về một bên.');
     let pairs = 0, ok = 0;
@@ -20284,7 +20290,7 @@ G.Room = {
   }
   const flowerValue = (b) => b.items.filter((x) => x.t === 'f').reduce((a, x) => a + G.Market.price(x.id), 0);
   const value = (b, pts) => Math.round(flowerValue(b) * (1 + B().beauty_max * pts / 100));
-  const stars = (pts) => Math.max(1, Math.min(5, Math.round(pts / 20)));
+  const stars = (pts) => pts >= 90 ? 5 : pts >= 75 ? 4 : pts >= 55 ? 3 : pts >= 35 ? 2 : 1;   // 5 sao cần bó đầy đặn, đủ lá
 
   /* ---------- Bàn bó hoa ---------- */
   let scr = null, sel = -1, tab = 'hoa', canvas = null;
