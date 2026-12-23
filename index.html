@@ -3224,6 +3224,8 @@ html, body { touch-action: manipulation; }   /* tác dụng xuống mọi phần
 
 .v17-bq-pal { background: #f6e7c8; border: 2px solid #c9a87a; border-radius: 14px; padding: 8px; }
 .v17-bq-tiles > p { grid-column: 1 / -1; margin: 4px 0; }
+.v17-bq-tl { display: block; max-width: 100%; font-size: max(12px, calc(13 * var(--u))); font-weight: 700; line-height: 1.15; white-space: normal; overflow-wrap: anywhere; color: #442e18; }
+.v17-bq-tile { min-width: 0; }
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -20328,7 +20330,7 @@ G.Room = {
     if (d.items.length >= B().max_items) { G.Sfx.now('sfx_bq_limit'); return G.UI.toast(G.tf('Tối đa {0} món trên một bó.', B().max_items)); }
     if (it.t === 'f' && stock(it.id) <= 0) { G.Sfx.now('sfx_bq_limit'); return G.UI.toast(G.tf('Kho hết {0}.', name(it.id).toLowerCase())); }
     const l = lay(d), n = d.items.length;
-    Object.assign(it, { x: .5 + ((n * 37) % 5 - 2) * .06, y: (it.t === 'd' ? .2 : l.tie[1] - .38) + ((n * 53) % 3) * .05, s: 1, r: 0 }, it);
+    Object.assign(it, { x: .5 + ((n * 37) % 5 - 2) * .06, y: (it.t === 'd' ? .2 : l.tie[1] - (it.t === 'l' ? .52 : .38)) + ((n * 53) % 3) * .05, s: 1, r: 0 }, it);
     d.items.push(it); sel = d.items.length - 1; G.Sfx.now('sfx_bq_place'); save(); redraw();
   }
   function bindCanvas() {
@@ -20377,7 +20379,7 @@ G.Room = {
     b.own[kind].push(x.id); save(); G.Sound.play('win'); return true;
   }
   function tile(img, label, { on, owned = true, price, count, cls = '', press } = {}) {
-    const b = G.el('button', { type: 'button', class: 'v17-bq-tile' + (on ? ' is-on' : '') + cls }, im(img, 'v17-bq-tileimg', {}), G.Lib.txt(label, 5, { on: 'light' }),
+    const b = G.el('button', { type: 'button', class: 'v17-bq-tile' + (on ? ' is-on' : '') + cls }, im(img, 'v17-bq-tileimg', {}), G.el('span', { class: 'v17-bq-tl', text: label }),
       count != null ? G.el('span', { class: 'v17-bq-count' }, '×' + count) : null, !owned && price ? G.P.priceTag(price) : null);
     if (press) {
       let t = 0, long = false;
