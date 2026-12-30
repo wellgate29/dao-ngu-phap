@@ -12060,7 +12060,7 @@ G.Screens.settings = function () {
       G.UI.button('Xem nhật ký', G.go('#/log'))),
     // Đợt 3, mục 21: bản dev có nút Nhà phát triển nhìn thấy được; bản thường giữ cách chạm dòng phiên bản 7 lần.
     window.BUILD_VERSION === 'dev' ? G.UI.button('Nhà phát triển', G.go('#/dev'), 'dev-open') : null,
-    G.el('button', { type:'button',class:'on-sea-muted ui2-version', text:'Bản '+window.BUILD_VERSION+' · đồ hoạ 3D: three.js (MIT)',
+    G.el('button', { type:'button',class:'on-sea-muted ui2-version', text:'Bản '+window.BUILD_VERSION,
       on:{click:()=>{if (++versionTaps === 7) location.hash='#/dev';}} }),
     G.el('p', { class:'on-sea-muted ui2-credit', text:'Nhạc nền: Yanni Ziangos (YannZ), gói Indie Meditations, CC BY 4.0' })));   // V14: ghi công bắt buộc theo giấy phép
   let versionTaps=0;
